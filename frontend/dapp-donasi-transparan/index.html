@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Aplikasi donasi transparan berbasis Ethereum Sepolia."
+    />
+    <title>Donasi Transparan DApp</title>
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+
+  <body>
+    <main class="app">
+      <header>
+        <p class="eyebrow">
+          Tugas Akhir • Blockchain Technology • Ethereum Sepolia
+        </p>
+
+        <h1>
+          <i data-lucide="hand-heart"></i>
+          Donasi Transparan
+        </h1>
+
+        <p>
+          Aplikasi donasi berbasis blockchain untuk mencatat penerimaan
+          dan penyaluran dana ETH secara transparan.
+        </p>
+      </header>
+
+      <!-- 1. Koneksi Dompet -->
+      <section class="panel">
+        <h2>1. Koneksi Dompet</h2>
+
+        <button id="connectBtn" type="button">
+          Hubungkan MetaMask
+        </button>
+
+        <p>
+          <strong>Akun:</strong>
+          <span id="account">Belum terhubung</span>
+        </p>
+
+        <p>
+          <strong>Jaringan:</strong>
+          <span id="network">-</span>
+        </p>
+
+        <p>
+          <strong>Peran:</strong>
+          <span id="role">-</span>
+        </p>
+      </section>
+
+      <!-- 2. Ringkasan Donasi -->
+      <section class="panel">
+        <h2>2. Ringkasan Donasi</h2>
+
+        <button id="refreshBtn" type="button">
+          Muat Ulang Data
+        </button>
+
+        <dl>
+          <div>
+            <dt>Total Donasi Terkumpul</dt>
+            <dd id="totalDonasi">-</dd>
+          </div>
+
+          <div>
+            <dt>Total Dana Disalurkan</dt>
+            <dd id="totalDisalurkan">-</dd>
+          </div>
+
+          <div>
+            <dt>Saldo ETH dalam Kontrak</dt>
+            <dd id="saldoTersedia">-</dd>
+          </div>
+
+          <div>
+            <dt>Total Dana Tersedia</dt>
+            <dd id="totalDanaTersedia">-</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- 3. Formulir Donasi -->
+      <section class="panel">
+        <h2>3. Berikan Donasi</h2>
+
+        <form id="formDonasi">
+          <label for="jumlahDonasi">
+            Nominal donasi (ETH)
+          </label>
+
+          <input
+            id="jumlahDonasi"
+            type="number"
+            min="0.001"
+            step="0.001"
+            placeholder="Contoh: 0.005"
+            required
+          />
+
+          <button id="donateBtn" type="submit">
+            Kirim Donasi
+          </button>
+        </form>
+
+        <p class="note">
+          Donasi minimal 0,001 ETH.
+          Transaksi akan diproses melalui MetaMask.
+        </p>
+      </section>
+
+      <!-- 4. Informasi Donatur -->
+      <section class="panel">
+        <h2>4. Informasi Donatur</h2>
+
+        <dl>
+          <div>
+            <dt>Alamat Wallet</dt>
+            <dd id="donorAddress">-</dd>
+          </div>
+
+          <div>
+            <dt>Total Donasi Saya</dt>
+            <dd id="donasiSaya">-</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- 5. Penyaluran Dana (Admin) -->
+      <section class="panel" id="adminPanel" hidden>
+        <h2>5. Penyaluran Dana (Admin)</h2>
+
+        <form id="formPenyaluran">
+          <label for="penerima">
+            Alamat Wallet Penerima
+          </label>
+
+          <input
+            id="penerima"
+            type="text"
+            placeholder="0x..."
+            required
+          />
+
+          <label for="jumlahPenyaluran">
+            Nominal penyaluran (ETH)
+          </label>
+
+          <input
+            id="jumlahPenyaluran"
+            type="number"
+            min="0.001"
+            step="0.001"
+            placeholder="Contoh: 0.005"
+            required
+          />
+
+          <button id="withdrawBtn" type="submit">
+            Salurkan Dana
+          </button>
+        </form>
+
+        <p class="note">
+          Fitur ini hanya tersedia untuk alamat wallet
+          yang terdaftar sebagai admin kontrak.
+        </p>
+      </section>
+
+      <!-- 6. Riwayat Donasi -->
+      <section class="panel">
+        <h2>6. Riwayat Donasi</h2>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Donatur</th>
+                <th>Jumlah</th>
+                <th>Waktu</th>
+                <th>Transaksi</th>
+              </tr>
+            </thead>
+
+            <tbody id="riwayatDonasi">
+              <tr>
+                <td colspan="4" class="note">
+                  Belum ada aktivitas donasi.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 7. Riwayat Penyaluran Dana -->
+      <section class="panel">
+        <h2>7. Riwayat Penyaluran Dana</h2>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Penerima</th>
+                <th>Jumlah</th>
+                <th>Waktu</th>
+                <th>Transaksi</th>
+              </tr>
+            </thead>
+
+            <tbody id="riwayatPenyaluran">
+              <tr>
+                <td colspan="4" class="note">
+                  Belum ada aktivitas penyaluran dana.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 8. Status Aplikasi -->
+      <p
+        id="status"
+        class="status"
+        role="status"
+        aria-live="polite"
+      >
+        Hubungkan MetaMask untuk memulai.
+      </p>
+    </main>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

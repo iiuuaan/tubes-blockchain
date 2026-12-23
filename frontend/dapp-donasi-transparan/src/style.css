@@ -1,0 +1,313 @@
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #11243b;
+  background: #edf3fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+.app {
+  max-width: 850px;
+  margin: 36px auto;
+  padding: 0 18px;
+}
+
+/* Header */
+
+header {
+  background: #102843;
+  color: white;
+  border-radius: 18px;
+  padding: 26px 30px;
+  margin-bottom: 18px;
+}
+
+header h1 {
+  margin: 6px 0;
+  font-size: 30px;
+}
+
+header p:last-child {
+  margin-bottom: 0;
+  line-height: 1.6;
+  color: #d5e2ef;
+}
+
+.eyebrow {
+  color: #6ee7ee;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* Panels */
+
+.panel {
+  background: white;
+  border: 1px solid #d7e4f2;
+  border-radius: 15px;
+  padding: 20px 24px;
+  margin: 16px 0;
+  box-shadow: 0 5px 16px #15304d0b;
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 18px;
+  font-size: 20px;
+  color: #102843;
+}
+
+/* Buttons */
+
+button {
+  cursor: pointer;
+  background: #176db2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font: inherit;
+  font-weight: 650;
+  transition:
+    background 0.2s ease,
+    opacity 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  background: #0e548e;
+}
+
+button:disabled {
+  opacity: 0.58;
+  cursor: wait;
+}
+
+/* Data display */
+
+dl {
+  margin-bottom: 0;
+}
+
+dl > div {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 12px;
+  border-bottom: 1px solid #edf0f5;
+  padding: 12px 0;
+}
+
+dl > div:last-child {
+  border-bottom: none;
+}
+
+dt {
+  font-weight: 700;
+  color: #52647a;
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-weight: 550;
+  color: #11243b;
+}
+
+/* Transaction history tables */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2e9f1;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+thead {
+  background: #f1f5fa;
+}
+
+th,
+td {
+  padding: 13px 14px;
+  border-bottom: 1px solid #e8edf3;
+}
+
+th {
+  color: #52647a;
+  font-weight: 700;
+}
+
+td {
+  color: #11243b;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #f8fafd;
+}
+
+td a {
+  color: #176db2;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+td a:hover {
+  color: #0e548e;
+  text-decoration: underline;
+}
+
+td.note {
+  text-align: center;
+  padding: 20px;
+}
+
+/* Donation summary */
+
+#totalDonasi,
+#totalDisalurkan,
+#saldoTersedia,
+#totalDanaTersedia {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Forms */
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 650;
+  color: #344b65;
+}
+
+input {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 2px 0 10px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  border: 1px solid #8a9caf;
+  background: white;
+  color: #11243b;
+  font: inherit;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+input:focus {
+  border-color: #176db2;
+  box-shadow: 0 0 0 3px #176db21c;
+}
+
+input::placeholder {
+  color: #9aa8b8;
+}
+
+/* Notes */
+
+.note {
+  color: #6b7687;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Admin panel */
+
+#adminPanel {
+  border-color: #e6d5a5;
+  background: #fffefa;
+}
+
+#adminPanel h2 {
+  color: #79551b;
+}
+
+/* Status */
+
+.status {
+  background: #d9effe;
+  border-left: 4px solid #176db2;
+  border-radius: 5px;
+  padding: 14px 16px;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* Hidden elements */
+
+[hidden] {
+  display: none !important;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .app {
+    margin: 18px auto;
+    padding: 0 12px;
+  }
+
+  header {
+    padding: 22px 20px;
+  }
+
+  header h1 {
+    font-size: 25px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  dl > div {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  input {
+    max-width: 100%;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  table {
+    font-size: 13px;
+  }
+
+  th,
+  td {
+    padding: 11px 12px;
+  }
+}
